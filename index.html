@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 .lang button{background:transparent;color:var(--gold2);border:0;padding:5px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
 .lang button.on{background:var(--gold);color:#141005}
 .site-head{position:fixed;top:0;left:0;right:0;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.45)}
-header.site{position:relative;z-index:50;background:rgba(13,15,18,.96);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(13,15,18,.96);border-bottom:1px solid var(--line)}
 section[id],footer[id]{scroll-margin-top:calc(var(--head-h,120px) + 8px)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
 .logo{font-size:27px;font-weight:800}
@@ -210,7 +210,7 @@ nav.main.open{display:flex}
 </div></div>
 
 <header class="site"><div class="wrap">
-<a class="logo" href="#"><span data-bn="এলিট" data-en="ELITE">এলিট</span> <span style="color:var(--text)" data-bn="মোটরস" data-en="MOTORS">মোটরস</span><small data-bn="প্রিমিয়াম বাইক শোরুম" data-en="Premium Bike Showroom">প্রিমিয়াম বাইক শোরুম</small></a>
+<a class="logo" href="#home"><span data-bn="এলিট" data-en="ELITE">এলিট</span> <span style="color:var(--text)" data-bn="মোটরস" data-en="MOTORS">মোটরস</span><small data-bn="প্রিমিয়াম বাইক শোরুম" data-en="Premium Bike Showroom">প্রিমিয়াম বাইক শোরুম</small></a>
 <nav class="main" id="nav">
 <a href="#models" data-bn="মডেলসমূহ" data-en="Models">মডেলসমূহ</a>
 <a href="#tools" data-bn="EMI ক্যালকুলেটর" data-en="EMI Calculator">EMI ক্যালকুলেটর</a>
@@ -224,7 +224,7 @@ nav.main.open{display:flex}
 </div></header>
 </div>
 
-<div class="hero"><div class="wrap">
+<div class="hero" id="home"><div class="wrap">
 <span class="tag" data-bn="ঢাকার বিশ্বস্ত প্রিমিয়াম বাইক শোরুম" data-en="Dhaka's Trusted Premium Bike Showroom">ঢাকার বিশ্বস্ত প্রিমিয়াম বাইক শোরুম</span>
 <h1><span class="g" data-bn="আপনার স্বপ্নের বাইক," data-en="Your Dream Bike,">আপনার স্বপ্নের বাইক,</span><br><span data-bn="এবার আপনার হাতে" data-en="Now Within Reach">এবার আপনার হাতে</span></h1>
 <p data-bn="Yamaha, Honda, Suzuki, KTM ও TVS-এর সর্বশেষ মডেল এক ছাদের নিচে। সহজ কিস্তি, দ্রুত রেজিস্ট্রেশন আর বিক্রয়োত্তর সেবার নিশ্চয়তাসহ আজই শোরুমে আসুন।" data-en="The latest Yamaha, Honda, Suzuki, KTM and TVS models under one roof — with easy installments, fast registration and dependable after-sales service.">Yamaha, Honda, Suzuki, KTM ও TVS-এর সর্বশেষ মডেল এক ছাদের নিচে। সহজ কিস্তি, দ্রুত রেজিস্ট্রেশন আর বিক্রয়োত্তর সেবার নিশ্চয়তাসহ আজই শোরুমে আসুন।</p>
@@ -362,7 +362,7 @@ nav.main.open{display:flex}
 <footer id="contact"><div class="wrap">
 <div class="fgrid">
 <div>
-<a class="logo" href="#"><span data-bn="এলিট" data-en="ELITE">এলিট</span> <span style="color:var(--text)" data-bn="মোটরস" data-en="MOTORS">মোটরস</span></a>
+<a class="logo" href="#home"><span data-bn="এলিট" data-en="ELITE">এলিট</span> <span style="color:var(--text)" data-bn="মোটরস" data-en="MOTORS">মোটরস</span></a>
 <p style="margin-top:14px" data-bn="২০১৩ সাল থেকে ঢাকার রাইডারদের আস্থার নাম। প্রিমিয়াম বাইক, সহজ কিস্তি আর নির্ভরযোগ্য সার্ভিস — সব এক ঠিকানায়।" data-en="Trusted by Dhaka riders since 2013. Premium bikes, easy installments and reliable service — all at one address.">২০১৩ সাল থেকে ঢাকার রাইডারদের আস্থার নাম। প্রিমিয়াম বাইক, সহজ কিস্তি আর নির্ভরযোগ্য সার্ভিস — সব এক ঠিকানায়।</p>
 </div>
 <div><h4 data-bn="দ্রুত লিংক" data-en="Quick Links">দ্রুত লিংক</h4><ul>
