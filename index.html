@@ -183,6 +183,14 @@ table.cmp td.win{color:var(--gold2);font-weight:700}
 }
 </style>
 <style>section{content-visibility:auto;contain-intrinsic-size:auto 600px}</style>
+<style>/* mobile menu design 2026-12-18 */
+@media(max-width:900px){
+nav.main{left:12px;right:12px;top:calc(100% + 8px);border-radius:16px;padding:10px;gap:6px;background:linear-gradient(160deg,var(--bg2),#0d0f14);border:1px solid rgba(212,175,55,.35);box-shadow:0 24px 48px rgba(0,0,0,.55)}
+nav.main a{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.04);font-size:1rem}
+nav.main a::after{content:"›";color:var(--gold);font-size:1.2rem;line-height:1}
+nav.main a:hover,nav.main a:active{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.5);color:var(--gold2)}
+}
+</style>
 </head>
 <body>
 <div class="site-head">
