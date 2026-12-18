@@ -183,6 +183,11 @@ table.cmp td.win{color:var(--gold2);font-weight:700}
 }
 </style>
 <style>section{content-visibility:auto;contain-intrinsic-size:auto 600px}</style>
+<style>/* 3d rotate 2026-12-18 */
+.card,.hero img{transform-style:preserve-3d;will-change:transform}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card.tilting{transition:none;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+</style>
 </head>
 <body>
 <div class="site-head">
@@ -532,6 +537,18 @@ window.addEventListener('load',fitHead);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHead);
 render();
 fitHead();
+</script>
+<script>/* 3d rotate tilt */
+(function(){
+function tilt(el,max){
+function move(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.classList.add('tilting');el.style.transform='perspective(900px) rotateY('+(x*max)+'deg) rotateX('+(-y*max)+'deg) scale(1.02)';}
+function reset(){el.classList.remove('tilting');el.style.transform='';}
+el.addEventListener('pointermove',move);el.addEventListener('pointerleave',reset);el.addEventListener('pointerup',reset);
+}
+document.querySelectorAll('.card').forEach(function(c){tilt(c,10);});
+document.querySelectorAll('.hero img').forEach(function(i){tilt(i,7);});
+})();
 </script>
 </body>
 </html>
