@@ -19,6 +19,12 @@ a{color:inherit;text-decoration:none}
 .topbar{background:#08090b;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
 .topbar a:hover{color:var(--gold2)}
+.open-status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.open-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.open-status.is-open{color:#7ee2a8;border-color:rgba(37,211,102,.45)}
+.open-status.is-open::before{background:#25d366;box-shadow:0 0 8px rgba(37,211,102,.8)}
+.open-status.is-closed{color:#f0a3a3;border-color:rgba(232,38,45,.45)}
+.open-status.is-closed::before{background:#e8262d}
 .lang{display:flex;border:1px solid var(--gold);border-radius:999px;overflow:hidden}
 .lang button{background:transparent;color:var(--gold2);border:0;padding:5px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
 .lang button.on{background:var(--gold);color:#141005}
@@ -199,6 +205,7 @@ nav.main.open{display:flex}
 <div class="site-head">
 <div class="topbar"><div class="wrap">
 <span class="addr" data-bn="মিরপুর-১০, ঢাকা — প্রতিদিন সকাল ১০টা থেকে রাত ৯টা" data-en="Mirpur-10, Dhaka — Open daily 10 AM to 9 PM">মিরপুর-১০, ঢাকা — প্রতিদিন সকাল ১০টা থেকে রাত ৯টা</span>
+<span class="open-status">প্রতিদিন সকাল ১০টা — রাত ৯টা</span>
 <span><a href="tel:+8801620554838" data-bn="কল করুন: ০১৬২০-৫৫৪৮৩৮" data-en="Call: 01620-554838">কল করুন: ০১৬২০-৫৫৪৮৩৮</a></span>
 <div class="lang"><button id="lbn" class="on" onclick="setLang('bn')">বাংলা</button><button id="len" onclick="setLang('en')">EN</button></div>
 </div></div>
@@ -333,7 +340,7 @@ nav.main.open{display:flex}
 <li><b data-bn="ঠিকানা" data-en="Address">ঠিকানা</b><span data-bn="বাড়ি ১২, রোড ৫, মিরপুর-১০, ঢাকা-১২১৬" data-en="House 12, Road 5, Mirpur-10, Dhaka-1216">বাড়ি ১২, রোড ৫, মিরপুর-১০, ঢাকা-১২১৬</span></li>
 <li><b data-bn="কল" data-en="Call">কল</b><a href="tel:+8801620554838" data-bn="০১৬২০-৫৫৪৮৩৮" data-en="01620-554838">০১৬২০-৫৫৪৮৩৮</a></li>
 <li><b>WhatsApp</b><span data-bn="০১৮১১-২২৭৭৩৫" data-en="01811-227735">০১৮১১-২২৭৭৩৫</span></li>
-<li><b data-bn="সময়" data-en="Hours">সময়</b><span data-bn="প্রতিদিন সকাল ১০টা — রাত ৯টা" data-en="Daily 10 AM — 9 PM">প্রতিদিন সকাল ১০টা — রাত ৯টা</span></li>
+<li><b data-bn="সময়" data-en="Hours">সময়</b><span data-bn="প্রতিদিন সকাল ১০টা — রাত ৯টা" data-en="Daily 10 AM — 9 PM">প্রতিদিন সকাল ১০টা — রাত ৯টা</span> <span class="open-status">প্রতিদিন সকাল ১০টা — রাত ৯টা</span></li>
 </ul>
 </div>
 <form class="book" id="bookform">
@@ -424,6 +431,7 @@ function render(){
  document.documentElement.lang=lang;
  document.getElementById('lbn').classList.toggle('on',lang==='bn');
  document.getElementById('len').classList.toggle('on',lang==='en');
+ updateOpenStatus();
  var brands=['ALL','YAMAHA','HONDA','SUZUKI','KTM','TVS'];
  document.getElementById('brandbar').innerHTML=brands.slice(1).map(function(b){return '<button class="brandmark'+(filter===b?' on':'')+'" onclick="setFilter(\''+b+'\')">'+b+'</button>'}).join('');
  document.getElementById('filters').innerHTML=brands.map(function(b){return '<button class="'+(filter===b?'on':'')+'" onclick="setFilter(\''+b+'\')">'+(b==='ALL'?T[lang].all:b)+'</button>'}).join('');
@@ -516,6 +524,20 @@ function calcFuel(){
   +row(T[lang].fuelCostM,price>0?fmt(Math.round(monthL*price)):'—')
   +row(T[lang].fuelCostY,price>0?fmt(Math.round(monthL*12*price)):'—');
 }
+function updateOpenStatus(){
+ var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ var mins=0;parts.forEach(function(x){if(x.type==='hour')mins+= (+x.value%24)*60;if(x.type==='minute')mins+=+x.value});
+ var open=mins>=600&&mins<1260;
+ var txt=lang==='bn'
+  ?(open?'এখন খোলা আছে · রাত ৯টা পর্যন্ত':'এখন বন্ধ · '+(mins<600?'সকাল ১০টায় খুলবে':'আগামীকাল সকাল ১০টায় খুলবে'))
+  :(open?'Open now · until 9 PM':'Closed now · '+(mins<600?'opens 10 AM today':'opens 10 AM tomorrow'));
+ document.querySelectorAll('.open-status').forEach(function(el){
+  el.textContent=txt;
+  el.classList.toggle('is-open',open);
+  el.classList.toggle('is-closed',!open);
+ });
+}
+setInterval(updateOpenStatus,60000);
 function setLang(l){lang=l;render()}
 function setFilter(f){filter=f;render()}
 function book(i,type){
